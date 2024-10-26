@@ -27,6 +27,10 @@ class DatabaseSeeder extends Seeder
             'revoked' => false
         ]);
 
+        \App\Models\EsAmigoDe::factory(1)->create([
+            "persona1_id" => 1,
+            "persona2_id" => 10
+        ]);
         \App\Models\EsAmigoDe::factory(20)->create();
     }
 }
