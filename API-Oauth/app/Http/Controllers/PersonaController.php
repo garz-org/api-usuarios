@@ -11,14 +11,6 @@ use App\Http\Requests\UpdatePersonaRequest;
 
 class PersonaController extends Controller
 {
-    public function personaNoEncontrada($id){
-        $info = [
-            'mensaje' => 'Persona no encontrada',
-            'status' => 404
-        ];
-        return $info;   
-    }
-
     public function modificarBD($persona){
         $info = [
             'mensaje' => $persona,
@@ -40,23 +32,12 @@ class PersonaController extends Controller
     {
         $personas = Persona::all();
 
-        if($personas->isEmpty()){
-            $info = [
-                'mensaje' => 'No hay personas que mostrar',
-                'status' => 200
-            ];
-            return response()->json($info, 200);
-        }
         return response()->json($personas, 200);
     }
 
     public function buscar($id)
     {
-        $persona = Persona::find($id);
-        if (!$persona) {
-            $info = $this->personaNoEncontrada($id);
-            return response()->json($info, 404);
-        }
+        $persona = Persona::findOrFail($id);
 
         $info = [
             'persona' => $persona,
@@ -87,11 +68,7 @@ class PersonaController extends Controller
 
     public function modificar(Request $request, $id)
     {
-        $persona = persona::find($id);
-        if (!$persona) {
-            $info = $this->personaNoEncontrada($id);
-            return response()->json($info, 404);
-        }
+        $persona = persona::findOrFail($id);
 
         try {
             $persona->nombre = $request->nombre;
@@ -109,42 +86,9 @@ class PersonaController extends Controller
         return response()->json($info, 201);
     }
 
-    public function semiModificar(Request $request, $id)
-    {
-        $persona = Persona::find($id);
-        if (!$persona) {
-            $info = $this->personaNoEncontrada($id);
-            return response()->json($info, 404);
-        }
-
-        if ($request->has('nombre')) 
-            $persona->nombre = $request->nombre;
-
-        if ($request->has('apellido')) 
-            $persona->apellido = $request->apellido;
-
-        if ($request->has('biografia')) 
-            $persona->biografia = $request->biografia;
-
-        if ($request->has('foto')) 
-            $persona->foto = $request->foto;
-
-        if ($request->has('publico')) 
-            $persona->publico = $request->publico;
-
-        $persona->save();
-
-        $info = $this->modificarBD($persona);
-        return response()->json($info, 201);
-    }
-
     public function baja(Request $request, $id)
     {
-        $persona = Persona::find($id);
-        if (!$persona) {
-            $info = $this->personaNoEncontrada($id);
-            return response()->json($info, 404);
-        }
+        $persona = Persona::findOrFail($id);
         
         $persona->delete();
         $info = [
