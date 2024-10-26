@@ -8,11 +8,6 @@ use Laravel\Passport\Client;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     *
-     * @return void
-     */
     public function run()
     {
         \App\Models\User::factory(10)->create();
@@ -31,5 +26,7 @@ class DatabaseSeeder extends Seeder
             'password_client' => true,
             'revoked' => false
         ]);
+
+        \App\Models\EsAmigoDe::factory(20)->create();
     }
 }
