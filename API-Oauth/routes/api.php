@@ -1,9 +1,11 @@
 <?php
 
+use App\Models\EsAmigoDe;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PersonaController;
+use App\Http\Controllers\EsAmigoDeController;
 
 Route::post('/user',[UserController::class,"Register"]);
 Route::get('/validate',[UserController::class,"ValidateToken"])->middleware('auth:api');
@@ -19,4 +21,13 @@ Route::prefix('personas')->group(function () {
     Route::patch('/{id}', [PersonaController::class, 'semiModificar']);
 
     Route::delete('/{id}', [PersonaController::class, 'baja']);
+});
+
+Route::prefix('amistades')->group(function () {
+    Route::get('/', [EsAmigoDeController::class, 'listar']);
+    Route::get('/{persona_id}', [EsAmigoDeController::class, 'buscar']);
+
+    Route::post('/', [EsAmigoDeController::class, 'alta']);
+
+    Route::delete('/{id}', [EsAmigoDeController::class, 'baja']);
 });
