@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use Lcobucci\JWT\Parser;
 use Illuminate\Support\Facades\Validator;
+use App\Models\Persona;
 
 
 
@@ -35,6 +36,15 @@ class UserController extends Controller
         $user -> email = $request -> post("email");
         $user -> password = Hash::make($request -> post("password"));   
         $user -> save();
+
+        $persona = new Persona();
+        $persona->user_id = $user->id;
+        $persona->apellido = null;
+        $persona->biografia = null;
+        $persona->foto = null;
+        $persona->publico = 0;
+        $persona -> save();
+        
         return $user;
     }
 

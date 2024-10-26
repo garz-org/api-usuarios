@@ -78,7 +78,7 @@ class UserTest extends TestCase
 
     public function test_ValidarTokenSinEnviarToken()
     {
-        $response = $this->get('/api/v1/validate');
+        $response = $this->get('/api/validate');
 
         // Validamos obtener status 500
         $response->assertStatus(500);
@@ -88,7 +88,7 @@ class UserTest extends TestCase
     public function test_ValidarTokenConTokenInvalido()
     {
         // Enviamos un string random como Token
-        $response = $this->get('/api/v1/validate',[
+        $response = $this->get('/api/validate',[
             [ "Authorization" => "Bearer " . Str::Random(40)]
         ]);
 
@@ -113,7 +113,7 @@ class UserTest extends TestCase
         
         // Enviamos peticion para validar token
 
-        $response = $this->get('/api/v1/validate',
+        $response = $this->get('/api/validate',
             [ "Authorization" => "Bearer " . $token ['access_token']]
         );
 
@@ -125,7 +125,7 @@ class UserTest extends TestCase
     public function test_LogoutSinToken()
     {
         // Enviamos peticion sin Token
-        $response = $this->get('/api/v1/logout');
+        $response = $this->get('/api/logout');
 
         // Validamos obtener Status 500
         $response->assertStatus(500);
@@ -135,7 +135,7 @@ class UserTest extends TestCase
     public function test_LogoutConTokenInvalido()
     {
         // Enviamos un string random como Token
-        $response = $this->get('/api/v1/logout',[
+        $response = $this->get('/api/logout',[
             [ "Authorization" => "Bearer " . Str::Random(40)]
         ]);
 
@@ -158,7 +158,7 @@ class UserTest extends TestCase
         $token = json_decode($tokenResponse -> content(),true);
         
         // Enviamos peticion para validar token
-        $response = $this->get('/api/v1/logout',
+        $response = $this->get('/api/logout',
             [ "Authorization" => "Bearer " . $token ['access_token']]
         );
 
