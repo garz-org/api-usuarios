@@ -11,6 +11,10 @@ Route::post('/user',[UserController::class,"Register"]);
 Route::get('/validate',[UserController::class,"ValidateToken"])->middleware('auth:api');
 Route::get('/logout',[UserController::class,"Logout"])->middleware('auth:api');
 
+Route::get('/user-id', function () {
+    return response()->json(['user_id' => auth()->id()]);
+});
+
 Route::prefix('personas')->group(function () {
     Route::get('/', [PersonaController::class, 'listar']);
     Route::get('/{id}', [PersonaController::class, 'buscar']);
