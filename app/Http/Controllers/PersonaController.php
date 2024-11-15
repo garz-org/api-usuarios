@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Exception;
 use App\Http\Requests\StorePersonaRequest;
 use App\Http\Requests\UpdatePersonaRequest;
+use Illuminate\Support\Str;
 
 class PersonaController extends Controller
 {
@@ -70,11 +71,22 @@ class PersonaController extends Controller
     {
         $persona = persona::findOrFail($id);
 
+        
+        
         try {
-            $persona->nombre = $request->nombre;
-            $persona->apellido = $request->apellido;
-            $persona->biografia = $request->biografia;
-            $persona->foto = $request->foto;
+            $persona->nombre = $request->post("nombre");
+            $persona->apellido = $request->post("apellido");
+            $persona->biografia = $request->post("biografia");
+    
+            if ($request->hasFile('foto')) {
+                $file = $request->file('foto');
+                $fileExtension = $file->getClientOriginalExtension();
+                $fileName = Str::random(50) . "." . $fileExtension;
+                $destinationPath = 'imagenes';
+                $file->move($destinationPath, $fileName);
+                $persona->foto = $fileName;
+            }
+    
             $persona->publico = $request->publico;
             $persona->save();
         } catch (Exception $e) {

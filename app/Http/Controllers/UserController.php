@@ -39,6 +39,7 @@ class UserController extends Controller
         $user->save();
 
         $persona = new Persona();
+        $persona->id = $user->id;
         $persona->user_id = $user->id;
         $persona->nombre = $user->name;
         $persona->apellido = null;
