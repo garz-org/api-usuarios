@@ -68,3 +68,13 @@ php artisan test
 ## Proyecto PinEat
 
 Parte de un sistema de microservicios: [frontend](https://github.com/garz-org/diseno-web) · [api-posts](https://github.com/garz-org/api-posts) · [api-grupos](https://github.com/garz-org/api-grupos) · [backoffice](https://github.com/garz-org/backoffice) · [pineatDB](https://github.com/garz-org/pineatDB) · [docker](https://github.com/garz-org/docker) · [ansible](https://github.com/garz-org/ansible)
+
+## Autores
+
+Proyecto del grupo **GARZ**, 3.º BH de la Escuela Superior de Informática (ESI, UTU), Uruguay, 2024.
+
+| Integrante | Rol | Trabajo principal |
+|---|---|---|
+| **Anna Mourelle** | Coordinadora (líder) | Infraestructura (Ansible, Docker), APIs, backoffice, frontend y base de datos |
+| **Zoé Cardoso** | Sub-coordinadora | Frontend |
+| **Gonzalo Gaite** | Miembro | Base de datos |
